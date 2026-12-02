@@ -1,14 +1,12 @@
 cmake_minimum_required(VERSION 3.20)
 
-# Enable Hot Reload for MSVC compilers if supported.
-if (POLICY CMP0141)
-    cmake_policy(SET CMP0141 NEW)
-    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
+project("MyD3DProject" LANGUAGES CXX)
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build Type" FORCE)
 endif()
 
-project("MyD3DProject"
-    DESCRIPTION "Sample code for the second edition of \"Introduction to 3D Game Programming with DirectX 12\""
-    LANGUAGES CXX)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,10 +14,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_compile_definitions(_UNICODE UNICODE)
 
-set(COMMON_DIR  "${CMAKE_CURRENT_SOURCE_DIR}/Common")
-set(DEMOS_DIR   "${CMAKE_CURRENT_SOURCE_DIR}/Demos")
+set(COMMON_DIR   "${CMAKE_CURRENT_SOURCE_DIR}/Common")
+set(DEMOS_DIR    "${CMAKE_CURRENT_SOURCE_DIR}/Demos")
 set(EXTERNAL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/External")
-set(SHADERS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Shaders")
+set(SHADERS_DIR  "${CMAKE_CURRENT_SOURCE_DIR}/Shaders")
 
 # ---------------------------------------------------------------------------
 # DirectXTK12
@@ -58,10 +56,10 @@ target_include_directories(imgui PUBLIC
 target_link_libraries(imgui PRIVATE d3d12 dxgi)
 
 # ---------------------------------------------------------------------------
-# DirectXShaderCompiler (binário importado)
+# DirectXShaderCompiler
 # ---------------------------------------------------------------------------
 set(DXC_DIR "${EXTERNAL_DIR}/dxc")
-set(DXC_IMPORT_LIB   "${DXC_DIR}/lib/x64/dxcompiler.lib")
+set(DXC_IMPORT_LIB "${DXC_DIR}/lib/x64/dxcompiler.lib")
 set(DXC_RUNTIME_DLLS
     "${DXC_DIR}/bin/x64/dxcompiler.dll"
     "${DXC_DIR}/bin/x64/dxil.dll"
@@ -114,7 +112,7 @@ target_link_libraries(Common PUBLIC DirectXTK12 dxcompiler d3d12 dxgi)
 target_link_libraries(Common PRIVATE imgui)
 
 # ---------------------------------------------------------------------------
-# Executável
+# Executable
 # ---------------------------------------------------------------------------
 add_executable(${PROJECT_NAME}
     src/main.cpp
@@ -123,10 +121,6 @@ add_executable(${PROJECT_NAME}
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Common imgui)
-
-set_target_properties(${PROJECT_NAME} PROPERTIES
-    VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
-)
 
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
