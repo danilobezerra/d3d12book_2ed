@@ -5,8 +5,8 @@
 #include <DirectXMath.h>
 #include <d3d12.h>
 #include "d3dx12.h"
-#include "dxc/inc/dxcapi.h"
-#include "dxc/inc/d3d12shader.h"
+#include "dxcapi.h"
+#include "d3d12shader.h"
 #include <unordered_map>
 
 // Creates all shaders used in the book demos in one place so we do not 

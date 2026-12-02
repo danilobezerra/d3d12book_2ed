@@ -4,9 +4,9 @@
 
 #pragma once
 
-#include "../../Common/d3dUtil.h"
-#include "../../Common/DescriptorUtil.h"
-#include "../../Common/UploadBuffer.h"
+#include "d3dUtil.h"
+#include "DescriptorUtil.h"
+#include "UploadBuffer.h"
 
 // Manages 
 class Prepass

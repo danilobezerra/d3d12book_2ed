@@ -13,7 +13,7 @@
 
 #include "Random.h"
 
-#include "DirectXTK12/Inc/SimpleMath.h"
+#include "SimpleMath.h"
 
 class MathHelper
 {

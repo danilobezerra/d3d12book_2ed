@@ -28,19 +28,19 @@
 #include <filesystem>
 #include <cassert>
 #include "d3dx12.h"
-#include "dxc/inc/dxcapi.h"
-#include "dxc/inc/d3d12shader.h"
+#include "dxcapi.h"
+#include "d3d12shader.h"
 #include "MathHelper.h"
 #include "MeshUtil.h"
 #include "Random.h"
 
-#include "DirectXTK12/Inc/SimpleMath.h"
-#include "DirectXTK12/Inc/BufferHelpers.h"
-#include "DirectXTK12/Inc/ResourceUploadBatch.h"
-#include "DirectXTK12/Inc/DDSTextureLoader.h"
-#include "DirectXTK12/Inc/DirectXHelpers.h"
-#include "DirectXTK12/Inc/GraphicsMemory.h"
-#include "DirectXTK12/Inc/SpriteBatch.h"
+#include "SimpleMath.h"
+#include "BufferHelpers.h"
+#include "ResourceUploadBatch.h"
+#include "DDSTextureLoader.h"
+#include "DirectXHelpers.h"
+#include "GraphicsMemory.h"
+#include "SpriteBatch.h"
 
 extern const int gNumFrameResources;
 
