@@ -1,94 +1,41 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-MyDemos/Shadows/.vs/Shadows/v14/.suo
-MyDemos/Shadows/.vs/Shadows/v16/.suo
-*.db
-*.ipch
-MyDemos/Shadows/Models/.vs/Models/v16/.suo
-*.sqlite
-*.log
-*.recipe
-*.ilk
-*.pdb
-*.tlog
-*.idb
-*.opendb
-*.db-wal
-*.db-shm
+# Build
+/build/
 
 # User-specific files
+CMakeUserPresets.json
+
+# Visual Studio
+.vs/
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
-.vsidx
+*.vsidx
 
-# Build results
-[Dd]ebug/
-[Dd]ebugPublic/
-[Rr]elease/
-[Rr]eleases/
-x64/
-x86/
-bld/
-[Bb]in/
-[Oo]bj/
-[Ll]og/
-[Pp]ackages/
-.vs/
+# VSCode
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
 
-# Paths
-bin/
+# Compiled Object files
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.tlog
+*.exe
+*.dll
+*.lib
 
-# CMake
-out/
-CMakeLists.txt.user
-CMakeCache.txt
-CMakeFiles
-CMakeScripts
-Testing
-Makefile
-cmake_install.cmake
-install_manifest.txt
-compile_commands.json
-CTestTestfile.cmake
-_CPack_Packages/
-_deps
-CMakeUserPresets.json
+# Logs
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
 
-# CLion
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#  and can be added to the global gitignore or merged into this file.  For a more nuclear
-#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#cmake-build-*
+# DXC binaries
+!External/dxc/**/*.dll
+!External/dxc/**/*.lib
